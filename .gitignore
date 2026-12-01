@@ -1,5 +1,5 @@
 # ---- Spring config / secrets ----
-application*.properties
+
 application*.yml
 application*.yaml
 bootstrap*.properties
