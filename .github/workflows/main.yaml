@@ -1,0 +1,28 @@
+name: github workflow for authentication service
+
+on:
+  push:
+    branches:
+      - v1.0.3
+  pull_request:
+    branches:
+      - v1.0.3
+
+jobs:
+    build:
+        uses: ./.github/workflows/build-test.yaml
+        with:
+        service: '["Authservice-with-Jwt-and-redis-for-session-management"]'
+        secrets: inherit
+    docker:
+        needs: build
+        if: github.event_name == 'push'
+        uses: ./.github/workflows/docker.yaml
+        with:
+        service: '["Authservice-with-Jwt-and-redis-for-session-management"]'
+        secrets: inherit
+    deploy:
+        needs: docker
+        if: github.event_name == 'push'
+        uses: ./.github/workflows/deploy-helm.yaml
+        secrets: inherit

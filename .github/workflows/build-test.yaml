@@ -1,0 +1,44 @@
+name: Build and test the application
+
+on:
+  workflow_call:
+    inputs:
+      service:
+        required: true
+        type: string
+
+
+jobs:
+
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: ${{ fromJson(inputs.service) }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v3
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Build the project ${{matrix.service}} with Maven
+        run: |
+          cd Backend/${{matrix.service}} 
+          mvn clean install -DskipTests
+
+      - name: Sonar cloud scan
+        uses: SonarSource/sonarcloud-github-action@v2
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.branch.name=${{ github.head_ref || github.ref_name }}
+            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}-${{ matrix.service }}
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
+            -Dsonar.host.url=https://sonarcloud.io
+            -Dsonar.sources=Backend/${{ matrix.service }}/src/main/java
+            -Dsonar.java.binaries=Backend/${{ matrix.service }}/target/classes

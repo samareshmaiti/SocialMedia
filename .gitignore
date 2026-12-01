@@ -1,0 +1,45 @@
+# ---- Spring config / secrets ----
+application*.properties
+application*.yml
+application*.yaml
+bootstrap*.properties
+bootstrap*.yml
+*.pem
+*.key
+*.p12
+*.jks
+.env
+.env.*
+
+# ---- Maven ----
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- IntelliJ ----
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ---- Eclipse / STS / VS Code ----
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+.vscode/
+bin/
+
+# ---- macOS ----
+.DS_Store
+__MACOSX/
+

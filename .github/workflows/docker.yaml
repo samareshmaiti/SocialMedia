@@ -1,0 +1,60 @@
+name: Docker build for github workflow
+
+on:
+  workflow_call:
+    inputs:
+      service:
+        required: true
+        type: string
+
+VERSION: v4
+
+jobs:
+    docker:
+        runs-on: ubuntu-latest
+
+        strategy:
+        matrix:
+            service: ${{ fromJson(inputs.service) }}
+
+        steps:
+        - uses: actions/checkout@v3
+
+        - name: Azure Login
+          uses: azure/login@v1
+          with:
+            creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+        - name: Get secrets from Key Vault
+          id: kv
+          uses: azure/get-keyvault-secrets@v1
+          with:
+            keyvault: ${{ secrets.KEYVAULT_NAME }}
+            secrets: |
+              AZURE-REGISTRY-LOGIN-SERVER,
+              AZURE-REGISTRY-USERNAME,
+              AZURE-REGISTRY-PASSWORD,
+              AZURE-RESOURCE-GROUP,
+              KAFKA-BOOTSTRAP-SERVER,
+              EVENT-HUBS-CONNECTION-STRING,
+              SONAR-ORGANIZATION,
+              SONAR-PROJECT-KEY,
+              SONAR-TOKEN
+
+        - name: Login to Azure Container Registry
+          run: |
+            az acr login --name swasthvaultacr
+        - name: Set service variables
+          run: |
+            echo "SERVICE=${{ matrix.service }}" >> $GITHUB_ENV
+            echo "IMAGE_NAME=$(echo '${{ matrix.service }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+        - name: Docker Login to ACR
+          run: |
+            echo "${{ steps.kv.outputs.AZURE-REGISTRY-PASSWORD }}" | docker login ${{ steps.kv.outputs.AZURE-REGISTRY-LOGIN-SERVER }} \
+              --username ${{ steps.kv.outputs.AZURE-REGISTRY-USERNAME }} \
+              --password-stdin
+
+        - name: Build and push Docker image
+          run: |
+            docker build -t ${{ steps.kv.outputs.AZURE-REGISTRY-LOGIN-SERVER }}/${{ env.IMAGE_NAME }}:${{ env.VERSION }} ./services/${{ env.SERVICE }}
+            docker push ${{ steps.kv.outputs.AZURE-REGISTRY-LOGIN-SERVER }}/${{ env.IMAGE_NAME }}:${{ env.VERSION }}
