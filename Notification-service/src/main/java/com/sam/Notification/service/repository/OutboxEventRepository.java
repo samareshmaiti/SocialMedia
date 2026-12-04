@@ -1,6 +1,7 @@
 package com.sam.Notification.service.repository;
 
 
+import com.sam.Notification.service.domin.OutboxEvent;
 import com.sam.Notification.service.utility.OutboxStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 
