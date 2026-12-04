@@ -1,11 +1,13 @@
 package com.sam.auth.service;
 
+import com.sam.auth.configuration.WelcomeEmailProducer;
 import com.sam.auth.domain.dto.PasswordResetRequest;
 import com.sam.auth.domain.dto.RegisterRequest;
 import com.sam.auth.domain.dto.UserClaims;
 import com.sam.auth.domain.kafka.UserRegistrationEvent;
 import com.sam.auth.domain.models.LoginResponse;
 import com.sam.auth.domain.models.UserDetails;
+import com.sam.auth.domain.models.WelcomeEmailEvent;
 import com.sam.auth.exception.UserAlreadyExistsException;
 import com.sam.auth.repository.UserAuthenticationRepo;
 import com.sam.auth.security.JwtUtils;
@@ -27,6 +29,8 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.security.SecureRandom;
 import java.time.Instant;
@@ -47,6 +51,7 @@ public class AuthenticationService {
     private final PasswordEncoder passwordEncoder;
     private final EmailService mailService;
     private final UserRegistrationOutbox userRegistrationOutbox;
+    private final WelcomeEmailProducer welcomeEmailProducer;
     public AuthenticationService(
             AuthenticationManager authenticationManager,
             JwtUtils jwtUtils,
@@ -55,7 +60,8 @@ public class AuthenticationService {
             UserAuthenticationRepo userRepository,
             PasswordEncoder passwordEncoder,
             EmailService mailService,
-            UserRegistrationOutbox userRegistrationOutbox
+            UserRegistrationOutbox userRegistrationOutbox,
+            WelcomeEmailProducer welcomeEmailProducer
     ) {
         this.authenticationManager = authenticationManager;
         this.jwtUtils = jwtUtils;
@@ -65,6 +71,7 @@ public class AuthenticationService {
         this.passwordEncoder = passwordEncoder;
         this.mailService=mailService;
         this.userRegistrationOutbox=userRegistrationOutbox;
+        this.welcomeEmailProducer=welcomeEmailProducer;
     }
     @Transactional
     public LoginResponse register(RegisterRequest request) throws UserAlreadyExistsException {
@@ -110,7 +117,28 @@ public class AuthenticationService {
         //kafka consumer
         userRegistrationOutbox.enqueue(event);
         //email consumer
-        mailService.sendWelcomeEmail(savedUser.getEmail());
+       // mailService.sendWelcomeEmail(savedUser.getEmail());
+        if (savedUser.getEmail() != null) {
+            WelcomeEmailEvent emailEvent = WelcomeEmailEvent.builder()
+                    .eventId(UUID.randomUUID())
+                    .userId(savedUser.getId())
+                    .eventType("USER_REGISTRATION_EMAIL")
+                    .email(savedUser.getEmail())
+                    .fullName(savedUser.getFullName())
+                    .occurredAt(Instant.now())
+                    .schemaVersion(1)
+                    .build();
+
+            TransactionSynchronizationManager.registerSynchronization(
+                    new TransactionSynchronization() {
+                        @Override
+                        public void afterCommit() {
+                            welcomeEmailProducer.publish(emailEvent);
+                        }
+                    }
+            );
+        }
+
         UserClaims userClaims = buildUserClaims(savedUser);
         String sessionId = UUID.randomUUID().toString();
 

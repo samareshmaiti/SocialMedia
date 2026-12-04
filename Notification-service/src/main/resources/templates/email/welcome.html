@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+
+    <title>Authentication Service | Welcome</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f1f5f9;
+            font-family: Arial, Helvetica, sans-serif;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        table {
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        @media screen and (max-width: 620px) {
+            .container {
+                width: 100% !important;
+            }
+
+            .mobile-padding {
+                padding: 25px 20px !important;
+            }
+
+            .mobile-title {
+                font-size: 25px !important;
+            }
+
+            .feature-padding {
+                padding: 15px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<table role="presentation" width="100%" bgcolor="#f1f5f9"
+       cellpadding="0" cellspacing="0">
+
+    <tr>
+        <td align="center" style="padding:35px 12px;">
+
+            <table role="presentation"
+                   class="container"
+                   width="600"
+                   bgcolor="#ffffff"
+                   cellpadding="0"
+                   cellspacing="0"
+                   style="width:100%;max-width:600px;
+                          background:#ffffff;border-radius:12px;
+                          overflow:hidden;">
+
+                <!-- HEADER -->
+                <tr>
+                    <td align="center"
+                        bgcolor="#087f8c"
+                        style="padding:38px 25px;">
+
+                        <div style="font-size:32px;
+                                    font-weight:bold;
+                                    color:#ffffff;
+                                    letter-spacing:1px;">
+                            Authentication Service
+                        </div>
+
+                        <p style="margin:12px 0 0;
+                                  color:#d9f3f1;
+                                  font-size:14px;
+                                  line-height:22px;">
+                            Your Data. Your Security. Your Control.
+                        </p>
+
+                        <p style="margin:22px 0 0;">
+                            <span style="background:#ffffff;
+                                         color:#087f8c;
+                                         padding:9px 16px;
+                                         border-radius:30px;
+                                         font-size:11px;
+                                         font-weight:bold;
+                                         letter-spacing:1px;">
+                                WELCOME TO Authentication Service
+                            </span>
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- ACCENT -->
+                <tr>
+                    <td height="5" bgcolor="#19b5a5"
+                        style="font-size:0;line-height:0;">
+                        &nbsp;
+                    </td>
+                </tr>
+
+                <!-- INTRODUCTION -->
+                <tr>
+                    <td class="mobile-padding"
+                        style="padding:40px 38px 25px;">
+
+                        <p style="margin:0 0 12px;
+                                  color:#0891b2;
+                                  font-size:11px;
+                                  font-weight:bold;
+                                  letter-spacing:1.5px;">
+                            YOUR DIGITAL HEALTH JOURNEY STARTS HERE
+                        </p>
+
+                        <h1 class="mobile-title"
+                            th:text="${title}"
+                            style="margin:0 0 18px;
+                                   color:#087f8c;
+                                   font-size:30px;
+                                   line-height:38px;">
+                            Welcome to Authentication Service!
+                        </h1>
+
+                        <p th:text="${message}"
+                           style="margin:0 0 18px;
+                                  color:#475569;
+                                  font-size:15px;
+                                  line-height:27px;">
+                            Welcome to Authentication Service.
+                        </p>
+
+                        <p style="margin:0;
+                                  color:#475569;
+                                  font-size:15px;
+                                  line-height:27px;">
+                            We are delighted to have you with us.
+                            Authentication Service is designed to provide a
+                            convenient and security-focused digital
+                            experience for managing Your Datacare
+                            information and accessing available services.
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- HIGHLIGHT -->
+                <tr>
+                    <td class="mobile-padding"
+                        style="padding:10px 38px 25px;">
+
+                        <table role="presentation"
+                               width="100%"
+                               bgcolor="#eaf7f7"
+                               cellpadding="0"
+                               cellspacing="0"
+                               style="border-left:4px solid #087f8c;">
+
+                            <tr>
+                                <td style="padding:20px 22px;">
+
+                                    <h3 style="margin:0 0 9px;
+                                               color:#087f8c;
+                                               font-size:17px;">
+                                        A smarter way to stay organized
+                                    </h3>
+
+                                    <p style="margin:0;
+                                              color:#52616b;
+                                              font-size:13px;
+                                              line-height:23px;">
+                                        Your account gives you access
+                                        to the features and services
+                                        available on Authentication Service,
+                                        helping you manage your digital
+                                        healthcare experience conveniently.
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+
+                <!-- FEATURES HEADING -->
+                <tr>
+                    <td class="mobile-padding"
+                        style="padding:15px 38px 10px;">
+
+                        <h2 style="margin:0 0 8px;
+                                   color:#1e293b;
+                                   font-size:21px;">
+                            Discover what Authentication Service offers
+                        </h2>
+
+                        <p style="margin:0;
+                                  color:#64748b;
+                                  font-size:13px;
+                                  line-height:22px;">
+                            Explore an experience designed around
+                            convenience, accessibility and security.
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- FEATURE 1 -->
+                <tr>
+                    <td class="mobile-padding"
+                        style="padding:10px 38px;">
+
+                        <table role="presentation"
+                               width="100%"
+                               bgcolor="#f8fafc"
+                               cellpadding="0"
+                               cellspacing="0">
+
+                            <tr>
+                                <td width="55"
+                                    valign="top"
+                                    style="padding:18px 10px 18px 18px;
+                                           color:#087f8c;
+                                           font-size:24px;">
+                                    &#128274;
+                                </td>
+
+                                <td style="padding:18px 15px 18px 5px;">
+
+                                    <h3 style="margin:0 0 7px;
+                                               color:#1e293b;
+                                               font-size:15px;">
+                                        Security-Focused Experience
+                                    </h3>
+
+                                    <p style="margin:0;
+                                              color:#64748b;
+                                              font-size:13px;
+                                              line-height:22px;">
+                                        Experience an environment built
+                                        with the protection of your
+                                        account and healthcare information
+                                        in mind.
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+
+                <!-- FEATURE 2 -->
+                <tr>
+                    <td class="mobile-padding"
+                        style="padding:5px 38px;">
+
+                        <table role="presentation"
+                               width="100%"
+                               bgcolor="#f8fafc"
+                               cellpadding="0"
+                               cellspacing="0">
+
+                            <tr>
+                                <td width="55"
+                                    valign="top"
+                                    style="padding:18px 10px 18px 18px;
+                                           font-size:24px;">
+                                    &#128193;
+                                </td>
+
+                                <td style="padding:18px 15px 18px 5px;">
+
+                                    <h3 style="margin:0 0 7px;
+                                               color:#1e293b;
+                                               font-size:15px;">
+                                        Organized Health Information
+                                    </h3>
+
+                                    <p style="margin:0;
+                                              color:#64748b;
+                                              font-size:13px;
+                                              line-height:22px;">
+                                        Keep supported digital health
+                                        documents organized and
+                                        conveniently accessible.
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+
+                <!-- FEATURE 3 -->
+                <tr>
+                    <td class="mobile-padding"
+                        style="padding:5px 38px;">
+
+                        <table role="presentation"
+                               width="100%"
+                               bgcolor="#f8fafc"
+                               cellpadding="0"
+                               cellspacing="0">
+
+                            <tr>
+                                <td width="55"
+                                    valign="top"
+                                    style="padding:18px 10px 18px 18px;
+                                           font-size:24px;">
+                                    &#128100;
+                                </td>
+
+                                <td style="padding:18px 15px 18px 5px;">
+
+                                    <h3 style="margin:0 0 7px;
+                                               color:#1e293b;
+                                               font-size:15px;">
+                                        Personalized Account Access
+                                    </h3>
+
+                                    <p style="margin:0;
+                                              color:#64748b;
+                                              font-size:13px;
+                                              line-height:22px;">
+                                        Access your account and explore
+                                        the services available to you
+                                        through your personal dashboard.
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+
+                <!-- FEATURE 4 -->
+                <tr>
+                    <td class="mobile-padding"
+                        style="padding:5px 38px 25px;">
+
+                        <table role="presentation"
+                               width="100%"
+                               bgcolor="#f8fafc"
+                               cellpadding="0"
+                               cellspacing="0">
+
+                            <tr>
+                                <td width="55"
+                                    valign="top"
+                                    style="padding:18px 10px 18px 18px;
+                                           font-size:24px;">
+                                    &#128241;
+                                </td>
+
+                                <td style="padding:18px 15px 18px 5px;">
+
+                                    <h3 style="margin:0 0 7px;
+                                               color:#1e293b;
+                                               font-size:15px;">
+                                        Convenient Accessibility
+                                    </h3>
+
+                                    <p style="margin:0;
+                                              color:#64748b;
+                                              font-size:13px;
+                                              line-height:22px;">
+                                        Enjoy a convenient account
+                                        experience across supported
+                                        devices and platforms.
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+
+                <!-- GETTING STARTED -->
+                <tr>
+                    <td class="mobile-padding"
+                        style="padding:25px 38px;">
+
+                        <h2 style="margin:0 0 18px;
+                                   color:#1e293b;
+                                   font-size:21px;">
+                            Get started in a few simple steps
+                        </h2>
+
+                        <p style="margin:0 0 13px;
+                                  color:#475569;
+                                  font-size:14px;
+                                  line-height:23px;">
+                            <strong style="color:#087f8c;">01.</strong>
+                            Access your Authentication Service account.
+                        </p>
+
+                        <p style="margin:0 0 13px;
+                                  color:#475569;
+                                  font-size:14px;
+                                  line-height:23px;">
+                            <strong style="color:#087f8c;">02.</strong>
+                            Review your account information.
+                        </p>
+
+                        <p style="margin:0 0 13px;
+                                  color:#475569;
+                                  font-size:14px;
+                                  line-height:23px;">
+                            <strong style="color:#087f8c;">03.</strong>
+                            Explore the available platform features.
+                        </p>
+
+                        <p style="margin:0;
+                                  color:#475569;
+                                  font-size:14px;
+                                  line-height:23px;">
+                            <strong style="color:#087f8c;">04.</strong>
+                            Review your account security settings.
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- CTA -->
+                <tr>
+                    <td class="mobile-padding"
+                        align="center"
+                        bgcolor="#087f8c"
+                        style="padding:32px 38px;">
+
+                        <h2 style="margin:0 0 12px;
+                                   color:#ffffff;
+                                   font-size:22px;">
+                            Your journey starts now!
+                        </h2>
+
+                        <p style="margin:0 0 23px;
+                                  color:#d9f3f1;
+                                  font-size:14px;
+                                  line-height:23px;">
+                            Sign in to your account and discover
+                            the Authentication Service experience.
+                        </p>
+
+                        <table role="presentation"
+                               cellpadding="0"
+                               cellspacing="0"
+                               border="0">
+                            <tr>
+                                <td align="center"
+                                    bgcolor="#ffffff"
+                                    style="border-radius:6px;">
+
+                                    <a th:href="${actionUrl}"
+                                       th:text="${actionText}"
+                                       target="_blank"
+                                       style="display:inline-block;
+                                              padding:15px 35px;
+                                              color:#087f8c;
+                                              font-size:15px;
+                                              font-weight:bold;
+                                              border-radius:6px;">
+                                        ACCESS YOUR ACCOUNT
+                                    </a>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+
+                <!-- SECURITY NOTICE -->
+                <tr>
+                    <td class="mobile-padding"
+                        style="padding:30px 38px 15px;">
+
+                        <table role="presentation"
+                               width="100%"
+                               bgcolor="#fff8eb"
+                               cellpadding="0"
+                               cellspacing="0"
+                               style="border-left:4px solid #e5a32c;">
+
+                            <tr>
+                                <td style="padding:18px 20px;">
+
+                                    <h3 style="margin:0 0 9px;
+                                               color:#946200;
+                                               font-size:15px;">
+                                        Important Security Reminder
+                                    </h3>
+
+                                    <p style="margin:0;
+                                              color:#725b32;
+                                              font-size:13px;
+                                              line-height:23px;">
+                                        Never share your password,
+                                        authentication codes or other
+                                        sensitive login credentials.
+                                        If you did not register for
+                                        Authentication Service, please contact
+                                        our support team.
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                    </td>
+                </tr>
+
+                <!-- SUPPORT -->
+                <tr>
+                    <td class="mobile-padding"
+                        style="padding:25px 38px 35px;">
+
+                        <h2 style="margin:0 0 12px;
+                                   color:#1e293b;
+                                   font-size:19px;">
+                            We're here to help
+                        </h2>
+
+                        <p style="margin:0 0 15px;
+                                  color:#64748b;
+                                  font-size:13px;
+                                  line-height:23px;">
+                            Need assistance getting started?
+                            Have questions about your account?
+                            Our support team is here to help.
+                        </p>
+
+                        <p style="margin:0;
+                                  color:#087f8c;
+                                  font-size:13px;
+                                  font-weight:bold;">
+                            Team Authentication Service
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- FOOTER -->
+                <tr>
+                    <td align="center"
+                        bgcolor="#f1f5f9"
+                        style="padding:27px 25px;
+                               border-top:1px solid #e2e8f0;">
+
+                        <p style="margin:0 0 7px;
+                                  color:#087f8c;
+                                  font-size:16px;
+                                  font-weight:bold;
+                                  letter-spacing:1px;">
+                            Authentication Service
+                        </p>
+
+                        <p style="margin:0 0 15px;
+                                  color:#64748b;
+                                  font-size:12px;">
+                            Your Data. Your Security. Your Control.
+                        </p>
+
+                        <p style="margin:0 0 8px;
+                                  color:#94a3b8;
+                                  font-size:11px;
+                                  line-height:19px;">
+                            This is an automated email notification.
+                            Please do not reply directly.
+                        </p>
+
+                        <p style="margin:0 0 8px;
+                                  color:#94a3b8;
+                                  font-size:11px;
+                                  line-height:19px;">
+                            If you have questions, please contact
+                            our official support team.
+                        </p>
+
+                        <p style="margin:12px 0 0;
+                                  color:#94a3b8;
+                                  font-size:11px;">
+                            &copy; 2026 Authentication Service.
+                            All rights reserved.
+                        </p>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+
+</table>
+
+</body>
+</html>
