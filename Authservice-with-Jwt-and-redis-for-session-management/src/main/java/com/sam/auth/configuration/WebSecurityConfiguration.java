@@ -4,6 +4,7 @@ import com.sam.auth.domain.models.UserDetails;
 import com.sam.auth.repository.UserAuthenticationRepo;
 import com.sam.auth.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -20,6 +21,7 @@ import java.util.List;
 
 @Configuration
 @RequiredArgsConstructor
+@Slf4j
 public class WebSecurityConfiguration {
 
     @Bean
@@ -28,15 +30,14 @@ public class WebSecurityConfiguration {
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(
-            AuthenticationConfiguration authenticationConfiguration
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration authenticationConfiguration
     ) throws Exception {
         return authenticationConfiguration.getAuthenticationManager();
     }
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity httpSecurity, JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
-
+        log.info("Configuring security filter chain");
         httpSecurity
                 .cors(cors -> cors.configurationSource(request -> {
                     org.springframework.web.cors.CorsConfiguration config =
@@ -85,6 +86,7 @@ public class WebSecurityConfiguration {
 
     @Bean
     public UserDetailsService userDetailsService(UserAuthenticationRepo userRepository) {
+        log.info("Configuring user details service");
         return username -> {
             UserDetails user = userRepository.findByUsername(username.trim().toLowerCase());
             if (user == null) {

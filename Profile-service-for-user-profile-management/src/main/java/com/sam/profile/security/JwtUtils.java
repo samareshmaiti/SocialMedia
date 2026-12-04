@@ -51,14 +51,10 @@ public class JwtUtils {
                     .replaceAll("\\s", "");
 
             byte[] keyBytes = Base64.getDecoder().decode(encoded);
-
-            publicKey = KeyFactory.getInstance("RSA")
-                    .generatePublic(new X509EncodedKeySpec(keyBytes));
+            publicKey = KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(keyBytes));
 
         } catch (Exception exception) {
-            throw new IllegalStateException(
-                    "Unable to load JWT public key", exception
-            );
+            throw new IllegalStateException("Unable to load JWT public key", exception);
         }
     }
 

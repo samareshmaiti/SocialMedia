@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,6 +20,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+@Slf4j
 @RestController
 @CrossOrigin(value = "*")
 @RequestMapping("/v1/api/auth")
@@ -34,6 +36,7 @@ public class AuthenticationController {
     @SecurityRequirements
     @PostMapping("/login")
     private ResponseEntity<LoginResponse> loginUser(@RequestBody LoginRequest loginRequest){
+        log.info("Login request received for username: {}", loginRequest.getUsername());
        LoginResponse loginResponse=new LoginResponse();
         try{
            loginResponse= authenticationService.login(loginRequest.getUsername(), loginRequest.getPassword());
@@ -52,6 +55,7 @@ public class AuthenticationController {
         @ApiResponse(responseCode = "403", description = "Attempted self-registration with restricted role")
 })
 public ResponseEntity<LoginResponse> register(@Valid @RequestBody RegisterRequest request) throws UserAlreadyExistsException {
+        log.info("Register request received for username: {}", request.getUsername());
         LoginResponse loginResponse=new LoginResponse();
         try{
            loginResponse= authenticationService.register(request);
@@ -68,6 +72,7 @@ public ResponseEntity<LoginResponse> register(@Valid @RequestBody RegisterReques
             @ApiResponse(responseCode = "401", description = "Refresh token expired, revoked, or reused")
     })
     public ResponseEntity<LoginResponse> refresh(@Valid @RequestBody String refreshToken) {
+        log.info("Received refresh token request to generate new access token");
         LoginResponse response = authenticationService.refreshAccessToken(refreshToken);
         return ResponseEntity.ok(response);
     }
@@ -85,6 +90,7 @@ public ResponseEntity<LoginResponse> register(@Valid @RequestBody RegisterReques
             @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authHeader,
             @RequestBody(required = false) String refreshToken
     ) {
+        log.info("Logging out user with access token: {} and refresh token: {}", authHeader, refreshToken);
         String accessToken = extractBearerToken(authHeader);
 
 
@@ -92,6 +98,7 @@ public ResponseEntity<LoginResponse> register(@Valid @RequestBody RegisterReques
         return ResponseEntity.ok("Logged out and tokens revoked successfully");
     }
     private String extractBearerToken(String authHeader) {
+        log.info("Helper method, Extracting bearer token from Authorization header: {}", authHeader);
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
             return authHeader.substring(7).trim();
         }
@@ -111,6 +118,7 @@ public ResponseEntity<LoginResponse> register(@Valid @RequestBody RegisterReques
             Authentication authentication,
             @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authHeader
     ) {
+        log.info("Logging out user from all devices: {}", authentication.getName());
         String username = authentication.getName();
         String accessToken = extractBearerToken(authHeader);
 
@@ -130,6 +138,7 @@ public ResponseEntity<LoginResponse> register(@Valid @RequestBody RegisterReques
             @ApiResponse(responseCode = "403", description = "Insufficient privileges")
     })
     public ResponseEntity<Void> invalidateToken(@Valid @RequestBody String token) {
+        log.info("Admin request to invalidate token: {}", token);
         authenticationService.invalidateToken(token);
         return ResponseEntity.noContent().build();
     }
@@ -146,6 +155,7 @@ public ResponseEntity<LoginResponse> register(@Valid @RequestBody RegisterReques
             }
     )
     public ResponseEntity<?> resetPassword(@Valid @RequestBody PasswordResetRequest passwordResetRequest){
+        log.info("Received password reset request for email: {}", passwordResetRequest.getEmail());
         try {
             authenticationService.resetPassword(passwordResetRequest);
             return ResponseEntity.ok().body("Password reset successfully.");
